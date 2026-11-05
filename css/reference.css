@@ -1,0 +1,67 @@
+/* Acabamento inspirado na prancha original de abertura e autenticação. */
+.welcome.warm,
+.auth {
+  background: linear-gradient(165deg, #e25d44, #b0413e);
+}
+
+.auth input {
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.auth .primary,
+.warm .primary {
+  background: #5a3c37;
+  border-radius: 12px;
+}
+
+.auth::after {
+  background: #fdf6e4;
+  opacity: 1;
+  width: 115px;
+  height: 115px;
+  left: -52px;
+  bottom: 18%;
+}
+
+.auth:has([data-form='signup'])::after {
+  left: auto;
+  right: -55px;
+  top: -45px;
+  bottom: auto;
+}
+
+.intro {
+  background: linear-gradient(#fdf6e4, #f5d7af);
+}
+
+.intro .warmart::before,
+.intro .warmart::after {
+  display: none;
+}
+
+.intro .warmart .lumi {
+  height: 88%;
+}
+
+.lumi,
+.brand-lumi {
+  object-fit: contain;
+  filter: none;
+}
+
+body[data-view='mobile'] .auth .login-art {
+  height: 170px;
+  margin-bottom: 20px;
+}
+
+body[data-view='mobile'] .auth:has([data-form='signup']) .login-art {
+  height: 70px;
+  margin-bottom: 8px;
+}
+
+body[data-view='mobile'] .intro h1 {
+  font-size: 27px;
+  line-height: 1.15;
+  color: #5a3c37;
+}

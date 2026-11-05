@@ -1,0 +1,53 @@
+const roles = ['Morador', 'Portaria', 'Síndico', 'Administrador'];
+const modules = [
+  [
+    'spaces',
+    'books',
+    'visits',
+    'parcels',
+    'issues',
+    'bills',
+    'pays',
+    'units',
+    'condos',
+    'cars',
+    'deps',
+    'pets',
+  ],
+  ['visits', 'parcels'],
+  ['users', 'links', 'units', 'spaces', 'books', 'issues', 'bills', 'pays', 'costs', 'condos'],
+  [
+    'condos',
+    'users',
+    'links',
+    'units',
+    'spaces',
+    'books',
+    'bills',
+    'pays',
+    'costs',
+    'visits',
+    'parcels',
+    'issues',
+  ],
+];
+const writable = [
+  ['visits', 'issues', 'books', 'cars', 'deps', 'pets'],
+  ['parcels'],
+  ['units', 'spaces', 'bills', 'costs', 'pays'],
+  [
+    'condos',
+    'users',
+    'units',
+    'spaces',
+    'bills',
+    'costs',
+    'pays',
+    'parcels',
+    'visits',
+    'books',
+    'issues',
+    'links',
+  ],
+];
+const optional = ['foto', 'telefone', 'email', 'recorrencia', 'retirada', 'regras'];

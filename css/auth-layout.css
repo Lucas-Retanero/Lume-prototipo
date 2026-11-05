@@ -1,0 +1,168 @@
+/* O conteúdo cresce com o formulário; apenas a área principal faz a rolagem. */
+.public-frame,
+.public-main {
+  height: auto;
+  min-height: 100%;
+}
+
+.public-frame {
+  display: flex;
+}
+
+.public-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.public-main > .auth,
+.public-main > .welcome {
+  flex: 1;
+}
+
+.auth {
+  height: auto;
+  isolation: isolate;
+}
+
+.auth > *,
+.welcome > * {
+  flex-shrink: 0;
+}
+
+.auth .login-art {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  pointer-events: none;
+}
+
+.auth .login-art .lumi {
+  max-width: 100%;
+  max-height: 100%;
+  animation: none;
+  transform: none;
+}
+
+.auth::before,
+.auth::after,
+.warmart,
+.public-art .tower {
+  pointer-events: none;
+}
+
+.auth form {
+  position: relative;
+  z-index: 1;
+}
+
+.auth button:focus-visible,
+.warm button:focus-visible {
+  outline-color: #fdf6e4;
+}
+
+/* Web: composição ampla, com apresentação e acesso lado a lado. */
+body[data-view='web'] .public-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+  width: min(1180px, calc(100% - 64px));
+  max-width: none;
+  min-height: calc(100dvh - 118px);
+  margin: 32px auto;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px #5a3c3714;
+}
+
+body[data-view='web'] .public-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 72px);
+  background: #fdf6e4;
+  color: var(--br);
+}
+
+body[data-view='web'] .public-art h2 {
+  font-size: clamp(36px, 4.4vw, 62px);
+}
+
+body[data-view='web'] .public-main {
+  min-width: 0;
+  min-height: 100%;
+}
+
+body[data-view='web'] .auth,
+body[data-view='web'] .welcome,
+body[data-view='web'] .public-main > .pad {
+  padding: 36px clamp(24px, 4vw, 56px);
+  min-height: 100%;
+}
+
+body[data-view='web'] .auth {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+body[data-view='web'] .auth .login-art {
+  height: 136px;
+  margin: 16px 0 20px;
+}
+
+/* Desktop: acesso compacto, alinhado à janela do aplicativo. */
+body[data-view='desktop'] .public-frame {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr);
+}
+
+body[data-view='desktop'] .public-main {
+  min-width: 0;
+}
+
+body[data-view='desktop'] .auth {
+  padding: 32px max(32px, calc((100% - 380px) / 2));
+}
+
+body[data-view='desktop'] .auth .login-art {
+  height: 112px;
+  margin: 14px 0;
+}
+
+.auth:has([data-form='signup']) .login-art {
+  height: 64px !important;
+  margin: 8px 0 !important;
+}
+
+@media (max-width: 760px) {
+  body[data-view='web'] .public-frame,
+  body[data-view='desktop'] .public-frame {
+    display: block;
+    width: 100%;
+    margin: 0;
+    min-height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  body[data-view='web'] .public-art,
+  body[data-view='desktop'] .public-art {
+    display: none;
+  }
+
+  body[data-view='web'] .auth,
+  body[data-view='desktop'] .auth {
+    padding: 28px max(24px, calc((100% - 400px) / 2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumi,
+  #screen.enter > .pad,
+  #screen.enter > .public-frame {
+    animation: none;
+  }
+}

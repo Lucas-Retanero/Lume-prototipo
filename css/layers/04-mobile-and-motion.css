@@ -1,0 +1,238 @@
+#phone {
+  height: calc(100dvh - 54px);
+  max-height: none;
+  margin: 0 auto;
+  border-radius: 0;
+}
+#rail {
+  display: none;
+}
+#screen {
+  min-width: 0;
+}
+button {
+  touch-action: manipulation;
+  transition:
+    background 0.17s,
+    transform 0.15s,
+    color 0.17s;
+}
+button:active {
+  transform: translateY(1px);
+}
+#screen.enter > .pad,
+#screen.enter > .public-frame {
+  animation: enter 0.22s ease-out;
+}
+@keyframes enter {
+  from {
+    opacity: 0.65;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.lumi {
+  object-fit: contain;
+  animation: float 4.5s ease-in-out infinite;
+  max-width: 100%;
+}
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+.public-frame {
+  min-height: 100%;
+  height: 100%;
+}
+.public-main {
+  height: 100%;
+  min-width: 0;
+}
+.public-art {
+  display: none;
+}
+.welcome .warmart img {
+  height: 92%;
+  max-width: 175px;
+}
+.welcome.warm {
+  background: linear-gradient(170deg, #e25d44, #ad403e);
+}
+.welcome.warm:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  width: 200px;
+  height: 200px;
+  background: #ffffff09;
+  right: -110px;
+  bottom: 23%;
+  border-radius: 50%;
+}
+.auth {
+  position: relative;
+  isolation: isolate;
+  padding: 22px 32px 30px;
+  overflow: hidden;
+  background: linear-gradient(165deg, #d95740, #aa3e3b);
+}
+.auth:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: 14%;
+  left: -60px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50% 46% 50% 30%;
+  background: #f5d7af;
+  opacity: 0.4;
+}
+.auth > .brand {
+  margin-bottom: 4px;
+}
+.auth .login-art {
+  height: clamp(130px, 22dvh, 195px);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.login-art .lumi {
+  height: 100%;
+  width: 130px;
+}
+.auth h1 {
+  margin-bottom: 6px;
+}
+.auth p {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.auth input {
+  border: 0;
+  background: #fffaf3;
+}
+.auth label {
+  margin: 8px 0;
+  font-size: 12px;
+}
+.auth .primary {
+  margin-top: 14px;
+}
+.public-main:has([data-form='signup']) .login-art {
+  height: 80px;
+}
+.auth .brand {
+  display: flex;
+}
+.auth .quiet {
+  min-height: 40px;
+}
+.artroom,
+.hero {
+  background: linear-gradient(130deg, #f8dfbb, #f1cfa5);
+}
+.hero .lumi {
+  position: relative;
+  z-index: 1;
+}
+.bar > .brand {
+  margin-right: auto;
+}
+.bar button:first-child {
+  margin-right: 10px;
+}
+.bar {
+  background: #fdf6e4f8;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.pad {
+  min-width: 0;
+}
+.moment {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 14px 0;
+  padding: 14px 16px;
+  background: #f7e6ca;
+  border-radius: 19px;
+  border: 1px solid #e8cdaa;
+}
+.moment .lumi {
+  width: 48px;
+  height: 66px;
+  flex-shrink: 0;
+}
+.moment p {
+  font-size: 13px;
+  color: #67483e;
+}
+.moment strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.tile {
+  border-top: 2px solid #d8b999;
+}
+.tile .ic {
+  background: #f8e8d1;
+  box-sizing: content-box;
+  border-radius: 11px;
+  padding: 6px;
+}
+.row:hover,
+.tile:hover {
+  background: #f9ebd6;
+}
+.row .main strong {
+  overflow-wrap: anywhere;
+}
+.card {
+  box-shadow: 0 2px 8px #653a2505;
+}
+.tiny-lumi {
+  width: 38px;
+  height: 49px;
+}
+.toast-inner {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.toast-inner img {
+  width: 24px;
+  height: 30px;
+}
+dialog {
+  box-shadow: 0 16px 60px #452c3026;
+}
+dialog .modal-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+dialog .modal-head img {
+  width: 48px;
+  height: 66px;
+}
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
