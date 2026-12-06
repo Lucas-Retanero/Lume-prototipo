@@ -1,90 +1,66 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#fdf6e4" />
-    <meta
-      name="description"
-      content="Protótipo multiplataforma do Lume, aplicativo de gestão de condomínios inteligentes."
-    />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#5a3c37">
+    <meta name="description" content="Protótipo navegável do Lume, plataforma de gestão e automação condominial nas versões mobile, web e desktop.">
     <title>Lume · Condomínio inteligente</title>
-    <link rel="stylesheet" href="./css/styles.css" />
-    <link rel="icon" type="image/svg+xml" href="assets/mascots/vermelho/normal.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/mascots/vermelho/normal.svg">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="css/palco.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/entrada.css">
+    <link rel="stylesheet" href="css/telas.css">
   </head>
   <body>
-    <header class="switchbar">
-      <span class="studio">Lume <small>/ Visualização</small></span>
-      <div class="preview-controls">
-        <div class="switch" role="group" aria-label="Modo de visualização">
-          <button data-mode="mobile" aria-pressed="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="6" y="2" width="12" height="20" rx="3" />
-              <path d="M10 18h4" /></svg
-            >Mobile</button
-          ><button data-mode="web" aria-pressed="false">
-            <svg viewBox="0 0 24 24">
-              <rect x="2" y="3" width="20" height="18" rx="3" />
-              <path d="M2 8h20m-16-3h1m3 0h1" /></svg
-            >Web</button
-          ><button data-mode="desktop" aria-pressed="false">
-            <svg viewBox="0 0 24 24">
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M12 17v4m-5 0h10" /></svg
-            >Desktop
-          </button>
+    <header class="palco-barra">
+      <div class="linha-da-barra">
+        <span class="palco-nome">Lume <small>protótipo</small></span>
+        <div class="palco-modos" role="group" aria-label="Versão exibida">
+          <button type="button" data-modo-escolha="mobile">Mobile</button>
+          <button type="button" data-modo-escolha="web">Web</button>
+          <button type="button" data-modo-escolha="desktop">Desktop</button>
         </div>
-        <label class="profile-control"
-          ><span>Perfil</span
-          ><select id="profile-select" aria-label="Visualizar como">
-            <option value="public">Site público</option>
-            <option value="0">Morador</option>
-            <option value="1">Portaria</option>
-            <option value="2">Síndico</option>
-            <option value="3">Administrador</option>
-          </select></label
-        >
+        <label class="palco-conta"><span>Entrar como</span><select id="entrar-como"></select></label>
+        <button type="button" class="palco-botao" id="reiniciar">Reiniciar dados</button>
+      </div>
+      <div class="linha-da-barra simulador">
+        <span class="simulado">Equipamento simulado: <b id="simulado-nome"></b></span>
+        <span class="led pir" id="led-pir"><i></i>Sensor PIR</span>
+        <span class="led cam" id="led-camera"><i></i>Câmera</span>
+        <span class="led gate" id="led-portao"><i></i>Portão</span>
+        <button type="button" class="palco-botao" id="simular">Simular movimento</button>
+        <span class="palco-dica">Nas contas de exemplo, qualquer senha serve. Nada é enviado a um servidor.</span>
       </div>
     </header>
-    <div id="platform-chrome">
-      <span class="chrome-icon">◈</span><span id="location">Lume</span
-      ><span class="window-decoration" aria-hidden="true">— &nbsp; □ &nbsp; ×</span>
-    </div>
-    <div id="phone">
-      <aside id="rail" aria-label="Menu lateral"></aside>
-      <main id="screen" tabindex="-1"></main>
-      <nav id="nav" aria-label="Navegação principal"></nav>
-    </div>
-    <dialog id="modal"></dialog>
-    <div id="toast" role="status"></div>
-    <script src="./js/data/entities.js"></script>
-    <script src="./js/data/demo.js"></script>
-    <script src="./js/data/permissions.js"></script>
-    <script src="./js/ui/icons.js"></script>
-    <script src="./js/ui/components.js"></script>
-    <script src="./js/core/store.js"></script>
-    <script src="./js/core/navigation.js"></script>
-    <script src="./js/pages/dashboard.js"></script>
-    <script src="./js/pages/records.js"></script>
-    <script src="./js/pages/forms.js"></script>
-    <script src="./js/pages/reservations.js"></script>
-    <script src="./js/pages/account.js"></script>
-    <script src="./js/pages/auth.js"></script>
-    <script src="./js/pages/services.js"></script>
-    <script src="./js/core/render.js"></script>
-    <script src="./js/core/actions.js"></script>
-    <script src="./js/core/events.js"></script>
-    <script src="./js/ui/platform.js"></script>
-    <script src="./js/ui/layout.js"></script>
-    <script src="./js/data/extensions.js"></script>
-    <script src="./js/core/profiles.js"></script>
-    <script src="./js/rules/scope.js"></script>
-    <script src="./js/rules/business.js"></script>
-    <script src="./js/pages/admin-dashboard.js"></script>
-    <script src="./js/pages/admin-governance.js"></script>
-    <script src="./js/pages/website.js"></script>
-    <script src="./js/core/extensions.js"></script>
-    <script src="./js/core/extension-events.js"></script>
-    <script src="./js/main.js"></script>
+    <main class="palco">
+      <div class="aparelho" id="aparelho">
+        <div class="barra-do-aparelho" id="barra-do-aparelho"></div>
+        <div class="tela" id="tela">
+          <div id="app"></div>
+          <div id="camada"></div>
+        </div>
+        <div class="gesto" aria-hidden="true"><i></i></div>
+      </div>
+    </main>
+    <noscript>Este protótipo precisa de JavaScript.</noscript>
+    <script src="js/util.js"></script>
+    <script src="js/icones.js"></script>
+    <script src="js/mascote.js"></script>
+    <script src="js/cenario.js"></script>
+    <script src="js/dados.js"></script>
+    <script src="js/estado.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/moldura.js"></script>
+    <script src="js/telas/entrada.js"></script>
+    <script src="js/telas/conta.js"></script>
+    <script src="js/telas/inicio.js"></script>
+    <script src="js/telas/registros.js"></script>
+    <script src="js/telas/portal.js"></script>
+    <script src="js/telas/portaria.js"></script>
+    <script src="js/palco.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

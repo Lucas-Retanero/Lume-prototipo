@@ -1,0 +1,142 @@
+/* Site público, autenticação, introdução, primeiro acesso e ajuda. */
+
+/* Site */
+.pagina.site > .miolo { max-width: 1136px; }
+.barra-site { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.barra-site .acoes { display: flex; align-items: center; gap: 8px; }
+.tela .barra-site .link { align-self: center; font-size: 14px; }
+.heroi { display: grid; gap: 24px; align-items: center; }
+.heroi-texto { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.heroi h1 { font-size: 34px; line-height: 38px; font-weight: 800; letter-spacing: -1.4px; }
+.heroi p { font-size: 16px; line-height: 23px; color: var(--texto-sec); }
+.arte { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 230px; border-radius: 24px; background: var(--areia); overflow: hidden; }
+.arte .cenario { width: 100%; height: 190px; }
+.arte > .lumi { position: absolute; top: 18px; left: 20px; width: 58px; height: 74px; }
+@container pagina (min-width: 761px) {
+  .heroi { grid-template-columns: 1fr 1.1fr; gap: 36px; }
+  .heroi h1 { font-size: 44px; line-height: 48px; }
+  .arte { height: 340px; }
+  .arte .cenario { height: 270px; }
+  .arte > .lumi { width: 84px; height: 108px; }
+}
+.respiro { height: 14px; }
+.titulo-secao { display: flex; flex-direction: column; gap: 4px; }
+.titulo-secao h2 { font-size: 26px; letter-spacing: -.6px; line-height: 1.2; }
+.titulo-secao p { font-size: 15px; color: var(--texto-sec); }
+.numero { font-size: 28px; font-weight: 800; color: var(--terracota); line-height: 1.1; }
+.site .painel p { color: var(--texto-sec); font-size: 14px; line-height: 20px; }
+.cabeca-cartao { display: flex; align-items: center; gap: 10px; }
+.cabeca-cartao > div { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cabeca-cartao.topo-alinhado { align-items: flex-start; }
+.cabeca-cartao small { color: var(--texto-sec); }
+.tela h3.grande { font-size: 18px; overflow-wrap: anywhere; }
+.conferidos { display: grid; gap: 7px; align-content: start; }
+.conferidos li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.conferidos .ic { width: 14px; height: 14px; margin-top: 3px; color: var(--terracota); }
+.modelos { display: grid; gap: 12px; }
+.modelo { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; border: 1px solid var(--borda); background: var(--campo); }
+.modelo.disponivel { background: #fff3dd; border: 2px solid var(--terracota); }
+.modelo h3 { font-size: 22px; font-weight: 800; }
+.modelo p { color: var(--texto-sec); }
+.tela .modelo .rodape-modelo { margin-top: auto; font-size: 13px; }
+@container pagina (min-width: 520px) { .duas-listas { grid-template-columns: 1fr 1fr; } }
+@container pagina (min-width: 760px) { .modelos { grid-template-columns: 1.35fr 1fr; } }
+.etiqueta { align-self: flex-start; border-radius: 20px; padding: 4px 10px; font-size: 12px; font-weight: 700; background: #f8e8d1; color: var(--texto); }
+.etiqueta.destaque-et { background: var(--terracota); color: var(--fundo); }
+.painel.produto { height: 100%; }
+.pe { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 6px; }
+.chamada { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; border-radius: 22px; background: var(--areia); text-align: center; }
+.chamada h2 { font-size: 24px; line-height: 1.25; }
+.chamada p { color: var(--texto-sec); max-width: 560px; }
+.assinatura { text-align: center; font-weight: 600; }
+.assinatura.menor { font-weight: 400; color: var(--texto-sec); font-size: 12px; margin-top: -10px; }
+
+/* Autenticação */
+.acesso { flex: 1; min-height: 0; display: flex; container: acesso / size; }
+.institucional { display: none; flex: 1; flex-direction: column; justify-content: space-between; min-width: 0; background: var(--areia); overflow: hidden; }
+.institucional .texto { display: flex; flex-direction: column; gap: 18px; padding: 32px 48px 12px; }
+.institucional h2 { font-size: 32px; line-height: 1.15; font-weight: 800; letter-spacing: -1px; max-width: 430px; }
+.institucional .cenario { width: 100%; height: 38%; min-height: 120px; flex: 0 1 auto; }
+.vantagem { display: flex; gap: 14px; align-items: center; }
+.vantagem > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--terracota); color: var(--fundo); flex: none; }
+.vantagem div { display: flex; flex-direction: column; }
+.vantagem small { color: var(--texto-sec); }
+.degrade { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; background: linear-gradient(160deg, #c94d3b, #b0413e 52%, #8f3634); color: var(--fundo); overflow: hidden; }
+.bolha { position: absolute; border-radius: 50%; pointer-events: none; }
+.bolha.cima { width: 150px; height: 150px; top: -52px; right: -46px; background: rgba(253, 246, 228, .09); }
+.bolha.baixo { width: 170px; height: 170px; bottom: -55px; left: -60px; background: rgba(245, 215, 175, .12); }
+.rolavel { position: relative; flex: 1; min-height: 0; display: flex; overflow-y: auto; }
+.formulario { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; max-width: 460px; margin: auto; padding: 24px 26px; }
+.tela .voltar-inicio { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 36px; font-weight: 600; font-size: 14px; }
+.simbolo { position: relative; display: grid; place-items: center; width: 196px; height: 196px; align-self: center; flex: none; }
+.simbolo i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(253, 246, 228, .17); }
+.simbolo i + i { inset: 20px; border-color: rgba(253, 246, 228, .34); background: rgba(253, 246, 228, .05); }
+.simbolo .lumi { position: relative; width: 98px; height: 134px; }
+.formulario > h1 { font-size: 36px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.12; }
+.formulario > p { font-size: 15px; opacity: .92; }
+.formulario .campo .rotulo { color: var(--fundo); }
+.formulario .erro-campo { background: var(--erro-suave); border-radius: 8px; padding: 5px 9px; }
+.formulario .contador { color: var(--fundo); }
+.tela .formulario .botao.primario { background: var(--texto); color: var(--fundo); }
+.tela .formulario .botao.primario:disabled { opacity: .75; }
+.tela .formulario .botao.secundario { background: rgba(253, 246, 228, .04); border-color: var(--fundo); color: var(--fundo); }
+.tela .formulario .botao.primario:hover:not(:disabled) { background: #4a302c; }
+.tela .formulario .botao.secundario:hover:not(:disabled) { background: rgba(253, 246, 228, .16); }
+.tela .link-acesso { min-height: 36px; font-weight: 600; font-size: 14px; text-align: center; }
+.tela .link-acesso:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tela .formulario :focus-visible { outline-color: var(--areia); }
+.cadastro .simbolo { width: 96px; height: 96px; }
+.cadastro .simbolo .lumi { width: 50px; height: 68px; }
+.cadastro .simbolo i + i { inset: 8px; }
+@container acesso (max-height: 719px) {
+  .simbolo { width: 132px; height: 132px; }
+  .simbolo .lumi { width: 66px; height: 90px; }
+  .simbolo i + i { inset: 12px; }
+  .formulario { gap: 11px; }
+  .formulario > h1 { font-size: 30px; }
+}
+@container acesso (min-width: 860px) {
+  .institucional { display: flex; }
+  .formulario > .marca-acesso { display: none; }
+}
+@container acesso (min-width: 860px) and (min-height: 760px) { .institucional h2 { font-size: 38px; } .institucional .texto { padding-top: 48px; gap: 22px; } }
+@container acesso (min-width: 860px) and (max-height: 619px) { .institucional h2 { font-size: 28px; } .institucional .texto { padding-top: 20px; gap: 12px; } }
+
+/* Introdução */
+.introducao { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 28px 0; text-align: center; }
+.introducao .lumi.grande { width: 168px; height: 230px; }
+.frase { font-size: 28px; font-weight: 800; line-height: 1.25; letter-spacing: -.6px; max-width: 520px; }
+.frase span { color: var(--terracota); }
+.pontos { display: flex; gap: 7px; }
+.pontos i { width: 8px; height: 8px; border-radius: 8px; background: var(--borda-campo); transition: width .2s; }
+.pontos i.ativo { width: 24px; background: var(--terracota); }
+.introducao .pilha { align-items: center; }
+
+/* Primeiro acesso e condomínios */
+.tela .escolha { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; border: 1px solid var(--borda); background: var(--campo); }
+.tela .escolha:hover { border-color: var(--terracota); }
+.escolha > span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: var(--terracota); color: var(--fundo); }
+.escolha > span .ic { width: 25px; height: 25px; }
+.escolha b { font-size: 18px; }
+.escolha small { color: var(--texto-sec); }
+.tela .resultado, .tela .cartao-condominio { display: flex; gap: 12px; width: 100%; padding: 16px; border-radius: 16px; border: 1px solid var(--borda); background: var(--campo); }
+.resultado > span:last-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.resultado b { font-size: 16px; }
+.resultado small { color: var(--texto-sec); }
+.resultado em { font-style: normal; font-weight: 700; color: var(--terracota); font-size: 13px; }
+.tela .cartao-condominio { flex-direction: column; }
+.tela .cartao-condominio.em-uso { border: 2px solid var(--terracota); }
+.cartao-condominio .cima { display: flex; gap: 12px; }
+.cartao-condominio .cima > span:last-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cartao-condominio b { font-size: 17px; }
+.cartao-condominio small { color: var(--texto-sec); }
+.cartao-condominio strong { font-size: 13px; }
+.cartao-condominio .cima span span { font-size: 13px; }
+.cartao-condominio .baixo { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--borda); color: var(--terracota); font-weight: 700; }
+.cartao-condominio em { font-style: normal; }
+
+/* Como funciona */
+.passo { display: flex; gap: 14px; align-items: flex-start; max-width: 720px; }
+.passo > span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--areia); font-weight: 800; flex: none; }
+.passo div { display: flex; flex-direction: column; gap: 3px; }
+.passo p { color: var(--texto-sec); }

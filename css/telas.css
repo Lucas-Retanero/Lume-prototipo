@@ -1,0 +1,199 @@
+/* Cadastros, formulários, agenda, membros, portaria e equipamentos. */
+
+/* Listas de registros */
+.guia-em-linha { display: flex; align-items: center; gap: 12px; }
+.guia-em-linha .lumi { width: 42px; height: 52px; }
+.guia-em-linha p { color: var(--texto-sec); }
+.contagem { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--texto-sec); font-size: 13px; }
+.tela .contagem .link { align-self: center; }
+.carregando-lista { display: flex; flex-direction: column; gap: 6px; color: var(--texto-sec); font-size: 13px; }
+.registro { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 14px; border-radius: 16px; border: 1px solid var(--borda); background: var(--campo); cursor: pointer; min-width: 0; }
+.registro:hover { border-color: var(--borda-campo); }
+.registro .cabeca { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--borda); }
+.registro .titulos { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.registro .titulos b { font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+.grupo { border-radius: 12px; padding: 2px 9px; background: var(--areia-clara); font-size: 12px; }
+.registro .selo-icone { width: 40px; height: 40px; }
+.tela .redondo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--areia-clara); color: var(--terracota); text-align: center; flex: none; }
+.tela .redondo.apagar { background: var(--erro-suave); color: var(--vermelho); }
+.redondo .ic { width: 17px; height: 17px; }
+.registro .campos { display: flex; flex-direction: column; gap: 5px; }
+.esperado { display: flex; align-items: center; gap: 10px; }
+.esperado .linha { flex: 1; min-width: 0; }
+
+/* Detalhe */
+.coluna > .foto.grande { align-self: flex-start; }
+
+/* Formulários */
+.formulario-base .tela-base { display: flex; gap: 20px; align-items: flex-start; max-width: 940px; margin: 0 auto; padding: 24px; }
+.tela-base .principal { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; max-width: 640px; margin: 0 auto; }
+.cartao-formulario { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 19px; border: 1px solid var(--borda); background: var(--campo); }
+.acoes-do-formulario { display: grid; gap: 8px; }
+@container pagina (min-width: 480px) { .acoes-do-formulario { grid-template-columns: 1fr 1fr; } }
+.tela .cartao-formulario .link { align-self: center; }
+.guia { display: none; flex-direction: column; align-items: center; gap: 12px; width: 214px; flex: none; padding: 20px 16px; border-radius: 19px; background: var(--areia); text-align: center; }
+.guia .lumi { width: 84px; height: 114px; }
+@container pagina (min-width: 780px) { .guia { display: flex; } }
+@container pagina (max-width: 599px) { .formulario-base .tela-base { padding: 16px; } }
+.envio-de-foto { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tela .envio-de-foto .botao { width: auto; }
+.escolhido { display: flex; align-items: center; gap: 10px; }
+.escolhido .foto { width: 56px; height: 56px; }
+.escolhido div { display: flex; flex-direction: column; }
+.escolhido small { color: var(--texto-sec); }
+
+/* Agenda */
+.mes { display: flex; align-items: center; justify-content: space-between; }
+.tela .mes .link { font-size: 22px; align-self: center; min-width: 40px; }
+.calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; max-width: 520px; width: 100%; margin: 0 auto; }
+.calendario span { font-size: 12px; color: var(--texto-sec); padding: 4px 0; }
+.tela .calendario button { min-height: 40px; border-radius: 11px; text-align: center; }
+.tela .calendario button:hover:not(:disabled) { background: var(--areia-clara); }
+.tela .calendario button.marcado { background: var(--areia); font-weight: 800; }
+.tela .calendario button:disabled { color: var(--borda-campo); }
+.tela .filtro.horario { width: 100%; min-height: 44px; }
+
+/* Membros e pedidos */
+.busca-e-status { display: grid; gap: 10px; }
+@container pagina (min-width: 600px) { .busca-e-status { grid-template-columns: 2fr 1fr; } }
+.tabela { border: 1px solid var(--borda); border-radius: 14px; background: var(--campo); overflow: hidden; }
+.tabela-cabeca, .tela .tabela-linha { display: grid; grid-template-columns: 1.5fr 1.2fr 130px 24px; align-items: center; gap: 12px; padding: 12px 16px; width: 100%; }
+.tabela-cabeca { background: var(--areia); font-weight: 700; font-size: 13px; }
+.tela .tabela-linha { min-height: 50px; border-top: 1px solid var(--borda); }
+.tela .tabela-linha:hover { background: var(--areia-suave); }
+.tabela-linha b { font-size: 14px; }
+.tabela-linha > span { font-size: 13px; }
+@container pagina (max-width: 609px) { .tabela-cabeca { display: none; } .tela .tabela-linha { grid-template-columns: 1fr 24px; } .tabela-linha > * { grid-column: 1; } .tabela-linha > .ic { grid-column: 2; grid-row: 1; } }
+.resultados { display: grid; gap: 10px; }
+.tela .cartao-portal { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px; border-radius: 12px; border: 1px solid var(--borda); background: var(--campo); }
+.cartao-portal .texto { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cartao-portal b { font-weight: 600; }
+.cartao-portal small { color: var(--texto-sec); }
+@container pagina (min-width: 570px) {
+  .resultados.em-cartoes { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); }
+  .tela .em-cartoes .cartao-portal { padding: 18px; border-radius: 18px; }
+}
+.paginador { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.tela .paginador .link { align-self: center; }
+
+/* Central de portaria */
+.central { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px; overflow-y: auto; container: central / size; }
+.central-topo { order: 0; display: flex; align-items: center; gap: 8px; }
+.central-topo > div { flex: 1; display: flex; flex-direction: column; }
+.central-topo h1 { font-size: 22px; }
+.tela .central-topo small { font-size: 12px; color: var(--texto-sec); }
+.tela .central-topo .link { align-self: center; font-size: 14px; }
+.tela .so-icone.girando .ic { animation: girar .6s linear infinite; }
+.central-corpo, .central-esquerda, .central-direita { display: contents; }
+.b-equipamento { order: 1; display: flex; flex-direction: column; gap: 8px; }
+.b-camera { order: 2; }
+.b-visitantes { order: 3; }
+.b-decisao { order: 4; }
+.b-historico { order: 5; }
+.b-tecnico { order: 6; }
+.central > *, .b-equipamento, .b-camera, .b-visitantes, .b-decisao, .b-historico, .b-tecnico, .central-esquerda > div { flex: none; }
+.b-historico:empty, .b-tecnico:empty { display: none; }
+/* Em telas largas: cabeçalho fixo, duas colunas com rolagem própria e a decisão sempre à vista. */
+.tela .conteudo { container: conteudo / size; }
+@container conteudo (min-width: 740px) {
+  .central { padding: 20px; overflow: hidden; }
+  .central-corpo { order: 1; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); grid-template-rows: minmax(0, 1fr); gap: 16px; }
+  .central-esquerda, .central-direita { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
+  .b-decisao { order: 2; max-height: 55%; overflow-y: auto; }
+}
+/* Em telas largas porém baixas, a página inteira rola para a câmera não ficar espremida. */
+@container conteudo (min-width: 740px) and (max-height: 579px) {
+  .central { overflow-y: auto; }
+  .central-corpo { flex: none; height: 440px; }
+  .b-decisao { max-height: none; overflow: visible; }
+}
+.titulo-equipamento { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.titulo-equipamento b { font-size: 20px; font-weight: 800; overflow-wrap: anywhere; }
+.titulo-equipamento .situacao { align-self: center; }
+.detalhe-equipamento { display: flex; align-items: center; gap: 6px; color: var(--texto-sec); font-size: 13px; }
+.comparacao { display: grid; gap: 12px; container-type: inline-size; }
+.comparacao > div { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.central .b-camera .painel { container: painel-camera / inline-size; }
+@container painel-camera (min-width: 420px) { .comparacao { grid-template-columns: 1fr 1fr; } }
+.sem-selecao { display: grid; place-items: center; min-height: 90px; padding: 12px; border-radius: 16px; background: var(--areia-suave); font-size: 13px; text-align: center; }
+@container painel-camera (min-width: 420px) { .sem-selecao { aspect-ratio: 4 / 3; } }
+.foto.quadro { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 14px; }
+.foto.quadro.sem b { font-size: 40px; }
+.tela .foto.quadro.sem small { font-size: 12px; }
+.foto.quadro { position: relative; }
+.foto.quadro img { position: absolute; inset: 0; object-position: 50% 45%; }
+
+/* Câmera demonstrativa */
+.camera { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; border: 1px solid var(--borda); overflow: hidden; background: #181110; container-type: inline-size; color: #fff; font-family: Consolas, "Roboto Mono", monospace; }
+.camera img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.86) contrast(1.04); display: block; }
+.camera::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 46px rgba(0, 0, 0, .5); background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .06) 0 1px, transparent 1px 3px); }
+.camera > span { position: absolute; z-index: 2; font-size: clamp(9px, 3.4cqi, 12px); text-shadow: 0 1px 2px #000; }
+.camera-nome { top: 8px; left: 9px; max-width: 68%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.camera-rec { top: 8px; right: 9px; display: flex; align-items: center; gap: 5px; }
+.camera-rec i { width: 7px; height: 7px; border-radius: 50%; background: #ff4b3a; animation: gravando 1.4s steps(2, start) infinite; }
+@keyframes gravando { to { visibility: hidden; } }
+.camera-hora { right: 9px; bottom: 9px; }
+.camera > .camera-selo { left: 8px; bottom: 8px; padding: 3px 7px; border-radius: 6px; background: rgba(0, 0, 0, .6); font-family: Roboto, "Segoe UI", sans-serif; font-size: 10px; text-shadow: none; }
+@container (max-width: 270px) { .camera > .camera-hora { bottom: 33px; left: 9px; right: auto; } }
+.camera.captando::after { content: ""; position: absolute; inset: 0; z-index: 3; background: #fff; animation: clarao .8s ease-out forwards; pointer-events: none; }
+.camera.captando img { animation: aproximar .9s ease-out; }
+@keyframes clarao { 0% { opacity: .75; } 100% { opacity: 0; } }
+@keyframes aproximar { 0% { transform: scale(1.07); } }
+
+.ultima { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; border: 2px solid var(--borda); background: #f8e5d1; }
+.ultima.com-dados { border-color: var(--terracota); }
+.ultima b { font-size: 22px; font-weight: 800; color: var(--terracota); }
+.ultima span:not(.legenda) { font-size: 13px; }
+.tela .ultima small { font-size: 12px; color: var(--texto-sec); }
+.tela .visitante-esperado { display: flex; gap: 12px; width: 100%; padding: 10px; border-radius: 14px; border: 1px solid var(--borda); background: var(--campo); flex: none; }
+.tela .visitante-esperado.marcado { background: #f8e5d1; border-color: var(--terracota); }
+.tela .visitante-esperado:disabled { opacity: .72; }
+.visitante-esperado > span:last-child { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.visitante-esperado b { font-size: 15px; }
+.visitante-esperado small { color: var(--texto-sec); }
+.selos { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.selos em { font-style: normal; font-weight: 700; font-size: 12px; color: var(--terracota); }
+.selecionado { font-size: 15px; }
+.acoes-da-portaria { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tela .acoes-da-portaria .botao { padding: 8px; }
+.acoes-da-portaria .a3 { grid-column: 1 / -1; grid-row: 2; }
+@container conteudo (min-width: 740px) {
+  .acoes-da-portaria { grid-template-columns: repeat(5, 1fr); }
+  .acoes-da-portaria .a3 { grid-column: auto; grid-row: auto; }
+  .tela .acoes-da-portaria .botao { font-size: 14px; }
+  .b-decisao .faixa-portao { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 14px; }
+  .b-decisao .faixa-portao span { flex: 1 1 260px; }
+  .tela .b-decisao .faixa-portao .botao.dispensar { width: auto; min-height: 40px; }
+  .b-decisao .faixa-portao .progresso { flex-basis: 100%; }
+}
+.nota { font-size: 12px; line-height: 16px; color: var(--texto-sec); }
+.faixa-portao { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; border: 1px solid rgba(90, 60, 55, .35); background: #f5e6d0; flex: none; }
+.faixa-portao.alerta { background: #f8e3b8; }
+.faixa-portao b { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.faixa-portao span { font-size: 13px; }
+.tela .faixa-portao .botao.dispensar { max-width: 240px; }
+.evento { display: flex; gap: 10px; align-items: flex-start; }
+.evento .selo-icone { width: 34px; height: 34px; border-radius: 10px; }
+.evento > div { display: flex; flex-direction: column; min-width: 0; }
+.evento b { font-size: 14px; }
+.evento small { color: var(--texto-sec); }
+.evento div > span { font-size: 12px; }
+.tela .evento .link { padding-left: 0; min-height: 30px; }
+.tela .evento .link:hover { background: none; text-decoration: underline; }
+
+/* Dispositivos e equipamentos */
+.painel.pulsando { animation: pulsar .9s ease-out; }
+@keyframes pulsar { 0% { border-color: var(--coral); box-shadow: 0 0 0 5px rgba(226, 93, 68, .35); } }
+.movimento-recente { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--areia-suave); font-size: 13px; }
+.nao-gravado { color: var(--vermelho); font-size: 13px; font-weight: 600; }
+.tela .equipamento { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px; border-radius: 14px; border: 2px solid var(--borda); background: var(--campo); }
+.tela .equipamento.marcado { border-color: var(--terracota); }
+.equipamento > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.equipamento small { color: var(--texto-sec); }
+.equipamento .situacao { align-self: center; }
+.gestao { display: flex; flex-direction: column; gap: 14px; }
+.gestao > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@container pagina (min-width: 760px) {
+  .gestao { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); grid-template-areas: "lista detalhe" "associar detalhe" "receber detalhe"; grid-template-rows: auto auto 1fr; align-items: start; }
+  .g-lista { grid-area: lista; } .g-detalhe { grid-area: detalhe; } .g-associar { grid-area: associar; } .g-recebimento { grid-area: receber; }
+}

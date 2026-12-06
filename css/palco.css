@@ -1,0 +1,81 @@
+/* Barra do protótipo e molduras das três versões. Não faz parte do aplicativo. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden;
+  background: #2f2422; color: #fdf6e4; font-family: Roboto, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+.palco-barra { flex: none; border-bottom: 1px solid rgba(253, 246, 228, .14); }
+.linha-da-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 16px; }
+.linha-da-barra.simulador { padding-top: 0; font-size: 12px; color: #e7d6bd; }
+.palco-nome { font-weight: 800; font-size: 17px; letter-spacing: -.4px; margin-right: auto; }
+.palco-nome small { font-weight: 400; font-size: 12px; color: #d9be9c; margin-left: 6px; letter-spacing: 0; }
+.palco-modos { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(253, 246, 228, .1); }
+.palco-modos button, .palco-botao, .palco-conta select {
+  font: inherit; font-size: 13px; color: inherit; cursor: pointer; border: 0; border-radius: 9px; min-height: 34px; padding: 0 14px; background: transparent;
+}
+.palco-modos button[aria-pressed="true"] { background: #fdf6e4; color: #5a3c37; font-weight: 700; }
+.palco-conta { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.palco-conta select { background: #4a3532; padding: 0 8px; }
+.palco-botao { border: 1px solid rgba(253, 246, 228, .3); }
+.palco-botao:hover { background: rgba(253, 246, 228, .1); }
+.palco-botao:disabled { opacity: .45; cursor: default; }
+.palco-barra :focus-visible { outline: 2px solid #f5d7af; outline-offset: 2px; }
+.simulado b { color: #fdf6e4; }
+.led { display: inline-flex; align-items: center; gap: 6px; }
+.led i { width: 10px; height: 10px; border-radius: 50%; background: #6a534f; transition: background .15s, box-shadow .15s; }
+.led.pir.aceso i { background: #ff6a52; box-shadow: 0 0 10px 2px #ff6a52; }
+.led.cam.aceso i { background: #fff7d6; box-shadow: 0 0 10px 3px #ffe9a3; }
+.led.gate.aceso i { background: #7ee08a; box-shadow: 0 0 10px 2px #7ee08a; }
+.led.aceso { color: #fdf6e4; }
+.linha-da-barra.simulador .palco-botao { min-height: 28px; font-size: 12px; }
+.palco-dica { margin-left: auto; color: #c8ab99; }
+
+.palco { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; padding: 16px; }
+.aparelho { display: flex; flex-direction: column; overflow: hidden; background: #f5d7af; color: #5a3c37; box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
+.tela { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: #fdf6e4; container: tela / size; }
+#app { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+#camada:empty { display: none; }
+
+/* Mobile */
+.aparelho.mobile { width: 429px; height: min(932px, 100%); border-radius: 46px; border: 9px solid #181110; }
+.mobile .barra-do-aparelho { display: flex; justify-content: space-between; align-items: center; height: 32px; padding: 4px 24px 0; font-size: 13px; color: #000; flex: none; }
+.sinais { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+.sinal { width: 15px; height: 11px; background: currentColor; clip-path: polygon(0 70%, 22% 70%, 22% 100%, 38% 100%, 38% 45%, 60% 45%, 60% 100%, 76% 100%, 76% 0, 100% 0, 100% 100%, 0 100%); }
+.bateria { width: 24px; height: 12px; border-radius: 3px; background: currentColor; }
+.gesto { display: none; }
+.mobile .gesto { display: flex; justify-content: center; align-items: center; height: 24px; flex: none; }
+.gesto i { width: 108px; height: 4px; border-radius: 4px; background: #5a4a40; }
+
+/* Web */
+.aparelho.web { width: min(1320px, 100%); height: 100%; border-radius: 12px; }
+.web .barra-do-aparelho { display: flex; align-items: center; gap: 16px; height: 38px; padding: 0 14px; background: #e7e0da; color: #5b514d; flex: none; }
+.pontos-da-janela { display: flex; gap: 7px; }
+.pontos-da-janela i { width: 11px; height: 11px; border-radius: 50%; background: #bcaea6; }
+.endereco { flex: 1; max-width: 460px; margin: 0 auto; text-align: center; font-size: 12px; background: #fff; border-radius: 8px; padding: 4px 12px; }
+
+/* Desktop */
+.aparelho.desktop { width: min(1280px, 100%); height: min(860px, 100%); border-radius: 8px; font-family: "Segoe UI", Roboto, system-ui, sans-serif; }
+.desktop .barra-do-aparelho { display: flex; align-items: center; justify-content: space-between; height: 32px; padding-left: 12px; background: #f3f3f3; color: #1d1d1d; font-size: 12px; flex: none; }
+.titulo-da-janela { display: flex; align-items: center; gap: 8px; }
+.titulo-da-janela .lumi { width: 12px; height: 17px; }
+.controles-da-janela { display: flex; }
+.controles-da-janela i { width: 44px; text-align: center; font-style: normal; }
+
+@media (max-width: 760px) {
+  .palco-dica, .palco-nome small, .palco-conta span { display: none; }
+  .linha-da-barra { gap: 6px 8px; padding: 6px 8px; }
+  .linha-da-barra.simulador { padding-top: 0; gap: 4px 10px; }
+  .simulado { display: none; }
+  .palco-modos button { padding: 0 10px; }
+  .palco-conta select { max-width: 150px; }
+  .palco { padding: 8px; }
+}
+/* Em um celular de verdade a versão mobile ocupa a tela inteira, sem a moldura desenhada. */
+@media (max-width: 599px) {
+  body[data-modo="mobile"] .palco { padding: 0; }
+  .aparelho.mobile { width: 100%; height: 100%; border: 0; border-radius: 0; }
+  .mobile .barra-do-aparelho, .mobile .gesto { display: none; }
+}
+@media (max-height: 640px) { .linha-da-barra.simulador .palco-dica { display: none; } .palco { padding: 8px; } }
